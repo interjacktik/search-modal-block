@@ -10,8 +10,8 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		openClass: 'is-open',
 	} );
 
-	const modal = document.querySelector('.wp-block-ph-search-modal__fade');
-    if (modal) {
-        document.body.appendChild(modal); // Moves modal to body
-    }
+	const modal = document.querySelector( '.wp-block-ph-search-modal__fade' );
+	if ( modal ) {
+		document.body.appendChild( modal ); // Moves modal to body
+	}
 } );
