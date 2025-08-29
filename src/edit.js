@@ -15,8 +15,10 @@ import {
 	__experimentalToolsPanel as ToolsPanel,
 	__experimentalToolsPanelItem as ToolsPanelItem,
 	ButtonGroup,
+	SelectControl,
 } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
+import { useSelect } from '@wordpress/data';
 
 const ALLOWED_MEDIA_TYPES = [ 'image' ];
 
@@ -37,6 +39,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		showLabel,
 		iconUrl,
 		iconSize,
+		postTypeResults,
 	} = attributes;
 	const blockProps = useBlockProps();
 	const [ error, setError ] = useState( '' );
@@ -92,6 +95,22 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	};
 
 	const currentSizePreset = getCurrentSizePreset();
+
+	// All things related to setting up post type results filter here
+	const availablePostTypes = useSelect( ( select ) => {
+		return select( 'core' ).getPostTypes( { per_page: -1 } );
+	}, [] );
+	const filteredPostTypes = availablePostTypes
+		? availablePostTypes.filter(
+				( type ) => type.viewable && type.slug !== 'attachment'
+		  )
+		: [];
+	const availablePostTypeOptions = filteredPostTypes
+		? filteredPostTypes.map( ( type ) => ( {
+				label: type.name,
+				value: type.slug,
+		  } ) )
+		: [];
 
 	return (
 		<>
@@ -210,6 +229,24 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							}
 						/>
 					</ToolsPanelItem>
+				</ToolsPanel>
+
+				<ToolsPanel
+					label={ __( 'Results Settigns', 'search-modal-block' ) }
+					resetAll={ () => {
+						setAttributes( {
+							postTypeResults: '',
+						} );
+					} }
+				>
+					<SelectControl
+						label="Select Results Post Type"
+						value={ postTypeResults }
+						options={ availablePostTypeOptions }
+						onChange={ ( value ) =>
+							setAttributes( { postTypeResults: value } )
+						}
+					/>
 				</ToolsPanel>
 
 				<ToolsPanel

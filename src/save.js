@@ -10,6 +10,7 @@ export default function Save( { attributes } ) {
 		showLabel,
 		iconUrl,
 		iconSize,
+		postTypeResults,
 	} = attributes;
 	const blockProps = useBlockProps.save();
 
@@ -87,6 +88,13 @@ export default function Save( { attributes } ) {
 										placeholder={ placeholderText }
 										required
 									/>
+
+									<input
+										type="hidden"
+										name="post_type"
+										value={ postTypeResults }
+									/>
+
 									<div className="wp-block-button">
 										<button
 											type="submit"

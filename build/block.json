@@ -44,6 +44,10 @@
     "iconSize": {
       "type": "string",
       "default": "1.5rem"
+    },
+    "postTypeResults": {
+      "type": "string",
+      "default": ""
     }
   },
   "textdomain": "search-modal-block",
